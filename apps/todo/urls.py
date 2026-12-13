@@ -35,5 +35,5 @@ urlpatterns = [
     urls.path('category-destroy/<int:pk>/', CategoryDestroyAPIView.as_view(), name='category-destroy'),
     
     
-    urls.path('example21/', ExampleView21.as_view(), name='example21'),
+    urls.path('example-get/', ExampleView21.as_view(), name='example-get'),
 ]

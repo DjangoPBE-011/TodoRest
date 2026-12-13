@@ -1,8 +1,10 @@
 
 from django.conf import settings
 from django.contrib.auth import authenticate, login, logout
-from rest_framework import status
+from django.core.mail import send_mail
+from django.contrib.auth import get_user_model
 
+from rest_framework import status
 from rest_framework.generics import ListAPIView, CreateAPIView, RetrieveAPIView, UpdateAPIView, DestroyAPIView
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
@@ -14,10 +16,62 @@ from .serializers import RegisterUserSerializer
 
 # Create your views here.
 
+User = get_user_model()
 
 
 class RegisterUser(CreateAPIView):
     serializer_class = RegisterUserSerializer
+    permission_classes = []
+    
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.validated_data.pop('confirm_password', None)  # Remove password2 from validated data
+        user = serializer.save(is_active=False) 
+        
+        # Send verification email
+        self.send_verification_email(user)  # Send verification email
+        
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+     
+     
+     
+    def perform_create(self, serializer):        
+        serializer.save(is_active=False) # Set the user as inactive until email verification
+       
+    
+    
+    
+    def send_verification_email(self, user):
+        
+        activation_link = f"{settings.FRONTEND_URL}verify-email/{user.id}/"
+        
+        subject = 'Welcome to Our Platform'
+        message = f'Hi {user.username},\n\nThank you for registering at our platform! Please click the link below to verify your email address:\n\n{activation_link}\n\nIf you did not register, please ignore this email.'
+        from_email = settings.DEFAULT_FROM_EMAIL
+        recipient_list = [user.email]
+        
+        send_mail(subject, message, from_email, recipient_list)   
+
+
+
+class ConfirmEmailView(APIView):
+    permission_classes = []
+    
+    def get(self, request, pk):
+        try:
+            user = User.objects.get(id=pk)
+            if user.is_active:
+                return Response({'message': 'Email already verified.'}, status=status.HTTP_400_BAD_REQUEST)
+            user.is_active = True
+            user.save()
+            return Response({'message': 'Email verified successfully!'}, status=status.HTTP_200_OK)
+        except User.DoesNotExist:
+            return Response({'error': 'Invalid verification link.'}, status=status.HTTP_400_BAD_REQUEST)
+    
+    
+
+
 
 
 

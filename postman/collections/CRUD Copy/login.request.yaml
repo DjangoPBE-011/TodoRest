@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://127.0.0.1:8000/example-get/
+method: GET
+headers:
+  - key: Authorization
+    value: Token {{json_web_token_120c}}
+    disabled: true
+body:
+  type: formdata
+  content: []
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0ja7}}"
+order: 3000

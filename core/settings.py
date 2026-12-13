@@ -11,10 +11,9 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 import os
 from pathlib import Path
+from dotenv import load_dotenv
 
-import dotenv
-
-dotenv.load_dotenv()
+load_dotenv()
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -52,6 +51,7 @@ INSTALLED_APPS = [
     'apps.accounts',
     'apps.todo',
     'apps.base',
+    'apps.products',
 ]
 
 MIDDLEWARE = [
@@ -148,14 +148,21 @@ REST_FRAMEWORK = {
         'rest_framework_simplejwt.authentication.JWTAuthentication',
         # 'rest_framework.authentication.TokenAuthentication',
     ],
+    
+    
+    'DEFAULT_PERMISSION_CLASSES': [
+            'rest_framework.permissions.IsAuthenticated',
+        ],
 }
     
 
 
 from datetime import timedelta
 
+
 ACCESS_TOKEN_LIFETIME_MINUTES = 30
 REFRESH_TOKEN_LIFETIME_DAYS = 10
+
 
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=ACCESS_TOKEN_LIFETIME_MINUTES),
@@ -183,4 +190,4 @@ SIMPLE_JWT = {
 
 
 
-from .jazzmin_conf import JAZZMIN_SETTINGS #noqa
+from .jazzmin_conf import JAZZMIN_SETTINGS, JAZZMIN_UI_TWEAKS  #noqa

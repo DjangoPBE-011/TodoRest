@@ -1,6 +1,85 @@
-.user-panel .image img {
-    width: 40px;
-    height: 40px;
-    object-fit: cover;
-    border-radius: 50%;
+/* 1. Barcha kiritish maydonlari (input, textarea, select) aniq ajralib turishi uchun */
+.form-control,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="url"],
+textarea,
+select,
+.select2-container--default .select2-selection--single {
+    border: 1.5px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    background-color: #ffffff !important;
+    padding: 8px 12px !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+/* Input bosilganda (focus) ko'k ramka va yumshoq soya chiqadi */
+.form-control:focus,
+input:focus,
+textarea:focus,
+select:focus,
+.select2-container--default.select2-container--focus .select2-selection--single {
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18) !important;
+    outline: none !important;
+}
+
+/* 2. Tugmalar (Save, Add, Delete va boshqalar) bosiladigan ekanligi sezilib turishi uchun */
+.btn,
+input[type="submit"],
+button {
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.2px;
+    cursor: pointer !important;
+    transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease !important;
+}
+
+.btn:hover,
+input[type="submit"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15) !important;
+}
+
+.btn:active,
+input[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* 3. Checkbox va radio tugmalar kattaroq va aniqroq ko'rinsin */
+input[type="checkbox"],
+input[type="radio"] {
+    width: 17px;
+    height: 17px;
+    cursor: pointer !important;
+    accent-color: #2563eb;
+}
+
+/* 4. Jadvaldagi har bir qator ustiga sichqoncha borganda ajralib tursin */
+#result_list tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+#result_list tbody tr:hover {
+    background-color: #eff6ff !important;
+}
+
+/* 5. Chap menyudagi bosiladigan linklar va faol sahifa */
+.nav-sidebar .nav-link {
+    border-radius: 8px !important;
+    margin: 2px 6px !important;
+    transition: background-color 0.15s ease, padding-left 0.15s ease !important;
+}
+
+.nav-sidebar .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 6. Inline (OrderItemInline) jadvali chiroyli karta ko'rinishida */
+.inline-group .tabular {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
 }

@@ -10,7 +10,8 @@ from rest_framework.generics import (
     UpdateAPIView, 
     DestroyAPIView,
     ListCreateAPIView, 
-    RetrieveUpdateDestroyAPIView,)
+    RetrieveUpdateDestroyAPIView,
+    )
 from rest_framework.response import Response
 from rest_framework import status
 from .serializers import CategoryCreateSerializer, CategoryListSerializer, CategoryUpdateSerializer
@@ -35,6 +36,7 @@ class CategoryView(views.APIView):
             serializer.save()
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
 
 
 
@@ -85,6 +87,7 @@ class CategoryDetailUpdateView(views.APIView):
     
     
     
+    
 class CategoryRetrieveUpdateDestroyView(RetrieveUpdateDestroyAPIView):
     queryset = Category.objects.all()
     serializer_class = CategoryListSerializer
@@ -124,6 +127,7 @@ class CategoryDestroyAPIView(DestroyAPIView):
     
 from .serializers import ExampleSerializer21
 
+
 class ExampleView21(views.APIView):
     permission_classes = [IsAuthenticated]
     
@@ -132,9 +136,17 @@ class ExampleView21(views.APIView):
         data = {
             "name": "Odiljon",
             "age": 20,
-            "email": "neymar10@gmail.com"
+            "email": "neymar11@gmail.com",
+            "hhhh": 88,
         }
         serializer = ExampleSerializer21(data)
         return Response(serializer.data, status=status.HTTP_200_OK)
+    
+    
+    # def post(request, *args, **kwargs):
+        
+        # serializer_classes
+    
+    
        
    
